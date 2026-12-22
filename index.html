@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070b">
+  <meta name="description" content="A luminous digital study of lilies, smoke, and light.">
+  <title>Glowing Lilies — A Digital Botanical Study</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif;
+      background: #09070b;
+      color: #f7edf2;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 76% 38%, rgb(91 24 54 / 16%), transparent 42rem),
+        radial-gradient(ellipse at 12% 90%, rgb(50 34 31 / 14%), transparent 36rem),
+        #09070b;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      border-bottom: 1px solid rgb(255 255 255 / 9%);
+      color: #c9bbc3;
+      font-size: 11px;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f7a5c9;
+      box-shadow: 0 0 15px #f065a5;
+    }
+
+    .topbar-note {
+      color: #786d75;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(340px, 0.82fr);
+      align-items: center;
+      gap: clamp(44px, 9vw, 128px);
+      min-height: calc(100vh - 83px);
+      padding: 46px 0 58px;
+    }
+
+    .intro {
+      padding: 16px 0;
+    }
+
+    .eyebrow,
+    .art-label,
+    .art-index {
+      color: #d987ad;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 520px;
+      margin: 23px 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 6.4vw, 82px);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 0.99;
+    }
+
+    h1 span {
+      color: #f1a4c6;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .description {
+      max-width: 370px;
+      margin: 0;
+      color: #a99ba3;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 370px;
+      margin-top: 40px;
+      padding-top: 19px;
+      border-top: 1px solid rgb(255 255 255 / 11%);
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #786d75;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      color: #ded2d9;
+      font-size: 12px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 38px;
+      color: #f3bfd5;
+      font-size: 12px;
+      text-decoration-color: rgb(243 191 213 / 38%);
+      text-underline-offset: 5px;
+      transition: color 160ms ease;
+    }
+
+    .source-link:hover {
+      color: #fff;
+    }
+
+    .source-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .artwork {
+      position: relative;
+      width: min(100%, 470px);
+      justify-self: center;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 3px;
+      background: #0c080d;
+      box-shadow: 0 28px 90px rgb(0 0 0 / 46%), 0 0 70px rgb(203 57 118 / 8%);
+    }
+
+    .artwork::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .artwork svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .art-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 22px 17px;
+      background: linear-gradient(transparent, rgb(8 6 10 / 83%));
+      pointer-events: none;
+    }
+
+    .art-label {
+      color: #ebc6d6;
+      font-size: 9px;
+    }
+
+    .art-index {
+      color: #b7a3ae;
+      font-variant-numeric: tabular-nums;
+      font-size: 9px;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        width: min(100% - 36px, 520px);
+      }
+
+      .topbar {
+        min-height: 68px;
+        font-size: 9px;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        min-height: auto;
+        padding: 48px 0 44px;
+      }
+
+      .intro {
+        padding: 0;
+      }
+
+      h1 {
+        max-width: 430px;
+        margin: 17px 0 14px;
+        font-size: clamp(49px, 13vw, 68px);
+      }
+
+      .description {
+        max-width: 430px;
+        font-size: 14px;
+      }
+
+      .details {
+        margin-top: 24px;
+      }
+
+      .source-link {
+        margin-top: 24px;
+      }
+
+      .artwork {
+        width: min(100%, 390px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Glowing Lilies home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Yee <span aria-hidden="true">/</span> Digital Botanicals</span>
+      </a>
+      <span class="topbar-note">A study in bloom and light</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">01 &nbsp; / &nbsp; Floral study</p>
+        <h1 id="page-title">A little light<br>in the <span>dark.</span></h1>
+        <p class="description">
+          A quiet garden of glowing lilies, delicate stems, and drifting rose-colored
+          light. Drawn as a self-contained digital illustration.
+        </p>
+
+        <div class="details" aria-label="Artwork details">
+          <div>
+            <span class="detail-label">Subject</span>
+            <span class="detail-value">Glowing lilies</span>
+          </div>
+          <div>
+            <span class="detail-label">Palette</span>
+            <span class="detail-value">Rose &amp; midnight</span>
+          </div>
+        </div>
+
+        <a class="source-link" href="https://github.com/pvshrestha/yee">
+          Explore the source
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.25 8h9.5m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </section>
+
+      <figure class="artwork">
+        <svg viewBox="0 0 1080 1920" role="img" aria-labelledby="art-title art-description" xmlns="http://www.w3.org/2000/svg">
+          <title id="art-title">Glowing lilies in a midnight garden</title>
+          <desc id="art-description">Two luminous pink lilies, a closed flower bud, green leaves, and tiny sparks against a dark rose-colored haze.</desc>
+          <defs>
+            <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#100a12"/>
+              <stop offset=".52" stop-color="#10080e"/>
+              <stop offset="1" stop-color="#08070a"/>
+            </linearGradient>
+            <radialGradient id="haze">
+              <stop stop-color="#b74472" stop-opacity=".27"/>
+              <stop offset=".52" stop-color="#6f294d" stop-opacity=".11"/>
+              <stop offset="1" stop-color="#130a12" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="petal" cx=".35" cy=".2" r=".9">
+              <stop stop-color="#ffe4ef"/>
+              <stop offset=".2" stop-color="#f8a6c8"/>
+              <stop offset=".62" stop-color="#e95c9a"/>
+              <stop offset="1" stop-color="#9f285e"/>
+            </radialGradient>
+            <linearGradient id="petal-light" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#fff0f6" stop-opacity=".9"/>
+              <stop offset=".48" stop-color="#ffb5d3" stop-opacity=".4"/>
+              <stop offset="1" stop-color="#f15e9c" stop-opacity=".03"/>
+            </linearGradient>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2=".8">
+              <stop stop-color="#e5f4b4"/>
+              <stop offset=".3" stop-color="#9bbd78"/>
+              <stop offset="1" stop-color="#355a43"/>
+            </linearGradient>
+            <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#536c4d"/>
+              <stop offset=".48" stop-color="#d6e8a4"/>
+              <stop offset="1" stop-color="#486145"/>
+            </linearGradient>
+            <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#ffe3ed"/>
+              <stop offset=".22" stop-color="#e78ab0"/>
+              <stop offset=".67" stop-color="#b83d72"/>
+              <stop offset="1" stop-color="#54213e"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#fff0bd"/>
+              <stop offset=".5" stop-color="#e9a95f"/>
+              <stop offset="1" stop-color="#6c3044"/>
+            </linearGradient>
+            <filter id="soft-glow" x="-.6" y="-.6" width="2.2" height="2.2">
+              <feGaussianBlur stdDeviation="30"/>
+            </filter>
+            <filter id="small-glow" x="-.5" y="-.5" width="2" height="2">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+            <path id="petal-shape" d="M0 22C-25-10-88-72-111-150c-22-75 7-137 53-143 37-5 57 37 58 86 5-57 33-98 68-87 53 16 65 85 34 155C74-74 27-9 0 22Z"/>
+            <path id="petal-vein" d="M0 13C-4-52-14-142-4-231"/>
+            <path id="leaf-shape" d="M0 0C48-62 137-105 238-95 204-34 119 28 0 0Z"/>
+            <path id="spark" d="M0-15 3-3 15 0 3 3 0 15-3 3-15 0-3-3Z"/>
+            <g id="lily">
+              <g opacity=".97">
+                <use href="#petal-shape" fill="url(#petal)" transform="rotate(-4)"/>
+                <use href="#petal-shape" fill="url(#petal)" opacity=".91" transform="rotate(58) scale(.94 1.03)"/>
+                <use href="#petal-shape" fill="url(#petal)" opacity=".87" transform="rotate(119) scale(.96 1.02)"/>
+                <use href="#petal-shape" fill="url(#petal)" opacity=".95" transform="rotate(180) scale(.92 1.04)"/>
+                <use href="#petal-shape" fill="url(#petal)" opacity=".89" transform="rotate(240) scale(.95 1.02)"/>
+                <use href="#petal-shape" fill="url(#petal)" opacity=".93" transform="rotate(300) scale(.97 1.02)"/>
+                <use href="#petal-shape" fill="none" stroke="url(#petal-light)" stroke-width="3" transform="rotate(-4)"/>
+                <use href="#petal-shape" fill="none" stroke="#ffd6e6" stroke-opacity=".5" stroke-width="2" transform="rotate(58) scale(.94 1.03)"/>
+                <use href="#petal-shape" fill="none" stroke="#ffd6e6" stroke-opacity=".43" stroke-width="2" transform="rotate(180) scale(.92 1.04)"/>
+                <use href="#petal-vein" fill="none" stroke="#fff0f5" stroke-opacity=".55" stroke-width="2" transform="rotate(-4)"/>
+                <use href="#petal-vein" fill="none" stroke="#ffd8e8" stroke-opacity=".35" stroke-width="1.5" transform="rotate(58) scale(.94 1.03)"/>
+                <use href="#petal-vein" fill="none" stroke="#ffd8e8" stroke-opacity=".35" stroke-width="1.5" transform="rotate(180) scale(.92 1.04)"/>
+              </g>
+              <g fill="none" stroke="url(#gold)" stroke-linecap="round">
+                <path d="M0 8C-5-27-33-71-71-102" stroke-width="7"/>
+                <path d="M0 8C-24-31-55-46-107-55" stroke-width="6"/>
+                <path d="M0 8C17-40 20-76 9-120" stroke-width="7"/>
+                <path d="M0 8C34-29 70-48 109-49" stroke-width="6"/>
+                <path d="M0 8C12-22 60-80 76-102" stroke-width="6"/>
+                <path d="M0 8C-15-37-15-70-34-119" stroke-width="6"/>
+              </g>
+              <g fill="#4a1834" stroke="#f4b471" stroke-width="3">
+                <ellipse cx="-75" cy="-105" rx="14" ry="25" transform="rotate(-34 -75 -105)"/>
+                <ellipse cx="-111" cy="-58" rx="13" ry="23" transform="rotate(-68 -111 -58)"/>
+                <ellipse cx="9" cy="-125" rx="13" ry="24" transform="rotate(5 9 -125)"/>
+                <ellipse cx="113" cy="-52" rx="13" ry="23" transform="rotate(65 113 -52)"/>
+                <ellipse cx="80" cy="-107" rx="13" ry="23" transform="rotate(35 80 -107)"/>
+                <ellipse cx="-37" cy="-125" rx="13" ry="23" transform="rotate(-15 -37 -125)"/>
+              </g>
+              <path d="M0 8C-9-53-5-100 0-154" fill="none" stroke="#f8dec5" stroke-width="8" stroke-linecap="round"/>
+              <path d="M0-155c-19-20-32-12-29 1 4 15 19 15 29 1 10 14 25 14 29-1 3-13-10-21-29-1Z" fill="#f3d9b8" stroke="#fff0d6" stroke-width="3"/>
+              <circle r="20" fill="#ffd7e8" opacity=".8" filter="url(#small-glow)"/>
+            </g>
+          </defs>
+
+          <rect width="1080" height="1920" fill="url(#night)"/>
+          <ellipse cx="545" cy="790" rx="470" ry="540" fill="url(#haze)"/>
+          <ellipse cx="410" cy="1270" rx="360" ry="390" fill="url(#haze)" opacity=".7"/>
+          <ellipse cx="555" cy="720" rx="265" ry="280" fill="#ed5d9c" opacity=".22" filter="url(#soft-glow)"/>
+          <ellipse cx="310" cy="1230" rx="190" ry="200" fill="#ed5d9c" opacity=".2" filter="url(#soft-glow)"/>
+
+          <g fill="none" stroke="#d56d9c" stroke-linecap="round" opacity=".24" filter="url(#small-glow)">
+            <path d="M89 993c104-158 182-103 268-206 80-96 30-157 141-234" stroke-width="17"/>
+            <path d="M926 1080c-125-114-145-207-88-315 40-76 24-135 76-202" stroke-width="13"/>
+            <path d="M125 1514c119-61 161-137 115-221-35-63-4-126 76-157" stroke-width="12"/>
+          </g>
+          <g fill="none" stroke="#e7a0bd" stroke-linecap="round" opacity=".11">
+            <path d="M89 993c104-158 182-103 268-206 80-96 30-157 141-234" stroke-width="2"/>
+            <path d="M926 1080c-125-114-145-207-88-315 40-76 24-135 76-202" stroke-width="2"/>
+          </g>
+
+          <g fill="none" stroke="url(#stem)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M644 1828C653 1588 648 1384 620 1130c-15-141-29-242-38-364" stroke-width="12"/>
+            <path d="M635 1828C599 1638 520 1490 421 1374c-61-72-100-116-107-172" stroke-width="10"/>
+            <path d="M649 1828c35-185 56-292 87-421 16-67 17-125 9-197" stroke-width="9"/>
+          </g>
+          <g fill="url(#leaf)" stroke="#d8e6ab" stroke-opacity=".5" stroke-width="2">
+            <use href="#leaf-shape" transform="translate(620 1045) rotate(-21) scale(1.05)"/>
+            <use href="#leaf-shape" transform="translate(627 1290) rotate(-18) scale(.94)"/>
+            <use href="#leaf-shape" transform="translate(490 1506) rotate(199) scale(.9)"/>
+            <use href="#leaf-shape" transform="translate(673 1530) rotate(-28) scale(.82)"/>
+          </g>
+          <g fill="none" stroke="#edf2c5" stroke-opacity=".47" stroke-width="2">
+            <path d="M620 1045c65-33 137-64 250-92"/>
+            <path d="M627 1290c67-33 136-58 231-74"/>
+            <path d="M490 1506c-56-34-112-72-198-151"/>
+            <path d="M673 1530c53-45 103-83 172-105"/>
+          </g>
+
+          <g transform="translate(580 765)">
+            <use href="#lily"/>
+          </g>
+          <g transform="translate(310 1280) scale(.7)">
+            <use href="#lily"/>
+          </g>
+
+          <g transform="translate(756 1416) rotate(20)">
+            <path d="M-48 22C-74-29-69-104-44-157c15-32 31-58 48-86 19 27 48 52 62 91 19 54 14 122-19 168-23 32-69 39-95 6Z" fill="url(#bud)" stroke="#f8c7d8" stroke-opacity=".7" stroke-width="4"/>
+            <path d="M4-235c-13 68-20 177-12 266M4-235c22 67 34 168 17 265M4-235c-42 61-52 147-40 232" fill="none" stroke="#ffe0ec" stroke-opacity=".5" stroke-width="3"/>
+            <path d="M-49 14c22-14 40-21 62-22 22 1 42 8 62 21" fill="none" stroke="#d4e5ac" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="6" cy="-140" rx="52" ry="110" fill="#f3a5c2" opacity=".13" filter="url(#small-glow)"/>
+          </g>
+
+          <g fill="#fff5fb">
+            <use href="#spark" transform="translate(865 573) scale(1.2)" opacity=".9"/>
+            <use href="#spark" transform="translate(184 853) scale(.75)" opacity=".8"/>
+            <use href="#spark" transform="translate(928 926) scale(.65)" opacity=".75"/>
+            <use href="#spark" transform="translate(144 1155) scale(1.1)" opacity=".8"/>
+            <use href="#spark" transform="translate(793 1082) scale(.55)" opacity=".85"/>
+            <use href="#spark" transform="translate(445 1002) scale(.62)" opacity=".65"/>
+            <use href="#spark" transform="translate(846 1578) scale(.82)" opacity=".7"/>
+            <use href="#spark" transform="translate(227 1642) scale(.6)" opacity=".68"/>
+            <use href="#spark" transform="translate(741 478) scale(.55)" opacity=".72"/>
+            <circle cx="942" cy="678" r="3" opacity=".82"/>
+            <circle cx="250" cy="704" r="2" opacity=".76"/>
+            <circle cx="925" cy="1320" r="2.5" opacity=".8"/>
+            <circle cx="178" cy="1441" r="2" opacity=".72"/>
+            <circle cx="518" cy="1570" r="2.5" opacity=".72"/>
+            <circle cx="715" cy="1016" r="2" opacity=".76"/>
+          </g>
+          <g fill="#ffc5df" opacity=".42" filter="url(#small-glow)">
+            <circle cx="865" cy="573" r="8"/>
+            <circle cx="144" cy="1155" r="7"/>
+            <circle cx="846" cy="1578" r="6"/>
+          </g>
+
+          <text x="58" y="1830" fill="#c6bac2" font-family="ui-monospace, monospace" font-size="24" letter-spacing="2">DIAMONDART.DEV</text>
+          <text x="58" y="1868" fill="#766d75" font-family="ui-monospace, monospace" font-size="16" letter-spacing="1">BLOOM 96%  ·  GLOW 100%</text>
+        </svg>
+        <figcaption class="art-caption">
+          <span class="art-label">Glowing lilies</span>
+          <span class="art-index">01 — 01</span>
+        </figcaption>
+      </figure>
+    </main>
+  </div>
+</body>
+</html>
