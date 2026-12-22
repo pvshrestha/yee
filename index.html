@@ -2,402 +2,983 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071327">
-  <meta name="description" content="merrYEE Christmas! A little holiday magic from Yee.">
-  <title>merrYEE Christmas!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#040b18">
+  <meta name="description" content="merrYEE Christmas! A holographic holiday magic card from Yee.">
+  <title>merrYEE Christmas! — Holographic Magic</title>
   <style>
     :root {
       color-scheme: dark;
-      font-family: "Segoe UI", "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
-      color: #fffaf0;
-      background: #071327;
+      --font-display: Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", "Segoe UI", "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+      --mx: 0;
+      --my: 0;
+      --hx: 50%;
+      --hy: 50%;
+      --bg-deep: #030914;
+      --bg-mid: #08162d;
+      --bg-horizon: #0c1f38;
+      --gold-1: #fff6cf;
+      --gold-2: #f4d078;
+      --holo-cyan: #6ef3ff;
+      --holo-violet: #b688ff;
+      --holo-pink: #ff8ae2;
+      --holo-emerald: #56f5b9;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
-      min-width: 320px;
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      min-height: 100%;
       margin: 0;
+      padding: 0;
       overflow-x: hidden;
-      background:
-        radial-gradient(ellipse at 50% 45%, rgb(34 72 112 / 54%), transparent 48%),
-        radial-gradient(ellipse at 50% 100%, rgb(22 53 73 / 36%), transparent 46%),
-        linear-gradient(180deg, #071327 0%, #0c1c36 54%, #101c30 100%);
+      background-color: var(--bg-deep);
+      font-family: var(--font-sans);
+      color: #fffaf2;
     }
 
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 42%, rgba(28, 74, 128, 0.42), transparent 65%),
+        radial-gradient(ellipse 70% 40% at 20% 85%, rgba(86, 48, 130, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 20%, rgba(20, 125, 130, 0.20), transparent 62%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-horizon) 100%);
+    }
+
+    /* Full-screen interactive scene wrapper */
     .scene {
       position: relative;
       display: grid;
+      place-items: center;
       min-height: 100vh;
       min-height: 100svh;
-      place-items: center;
+      width: 100%;
+      padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px);
       isolation: isolate;
       overflow: hidden;
-      padding: 46px 24px 32px;
+      perspective: 1400px;
+      cursor: crosshair;
+      touch-action: manipulation;
     }
 
-    .aurora {
+    /* Subtle holographic film grain & vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, transparent 48%, rgba(2, 6, 16, 0.62) 100%),
+        radial-gradient(circle at var(--hx) var(--hy), rgba(140, 235, 255, 0.08), rgba(210, 130, 255, 0.04) 24%, transparent 52%);
+      mix-blend-mode: screen;
+      transition: background 0.08s linear;
+    }
+
+    /* Multi-layered undulating Aurora Borealis ribbons */
+    .aurora-layer {
+      position: fixed;
+      inset: -20vh -15vw 10vh;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(42px) saturate(1.35);
+      opacity: 0.85;
+      transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .aurora-ribbon {
       position: absolute;
-      z-index: -2;
-      top: -19rem;
-      left: 50%;
-      width: min(1050px, 115vw);
-      height: 610px;
-      transform: translateX(-50%) rotate(-7deg);
+      left: -10%;
+      width: 120%;
+      height: 48vh;
       border-radius: 50%;
-      background: linear-gradient(100deg, transparent 12%, rgb(32 139 133 / 0%) 24%, rgb(48 163 151 / 15%) 45%, rgb(64 121 173 / 10%) 63%, transparent 82%);
-      filter: blur(40px);
+      mix-blend-mode: screen;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    .aurora-ribbon.r1 {
+      top: 2%;
+      background: linear-gradient(100deg,
+        transparent 8%,
+        rgba(46, 235, 178, 0.28) 28%,
+        rgba(64, 196, 255, 0.36) 50%,
+        rgba(155, 110, 255, 0.26) 72%,
+        transparent 92%);
+      animation: aurora-wave-1 14s ease-in-out infinite alternate;
+    }
+
+    .aurora-ribbon.r2 {
+      top: 10%;
+      height: 38vh;
+      background: linear-gradient(115deg,
+        transparent 12%,
+        rgba(255, 112, 210, 0.16) 32%,
+        rgba(86, 245, 195, 0.30) 56%,
+        rgba(56, 146, 255, 0.24) 78%,
+        transparent 95%);
+      animation: aurora-wave-2 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-ribbon.r3 {
+      top: -6%;
+      height: 44vh;
+      background: linear-gradient(88deg,
+        transparent 15%,
+        rgba(110, 175, 255, 0.22) 36%,
+        rgba(192, 128, 255, 0.24) 60%,
+        rgba(72, 242, 200, 0.18) 82%,
+        transparent 96%);
+      animation: aurora-wave-3 22s ease-in-out infinite alternate;
+    }
+
+    /* Full-screen Canvas for layered depth snow + stardust + click bursts */
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
       pointer-events: none;
     }
 
-    .snow {
-      position: absolute;
-      z-index: -1;
-      inset: -120px 0 0;
-      background-image:
-        radial-gradient(2px 2px at 40px 60px, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 120px 150px, #d9eaff 98%, transparent),
-        radial-gradient(2px 2px at 200px 35px, #fff 98%, transparent),
-        radial-gradient(1px 1px at 270px 125px, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 330px 70px, #d9eaff 98%, transparent);
-      background-size: 360px 220px;
-      opacity: 0.48;
-      animation: snowfall 15s linear infinite;
-      pointer-events: none;
-    }
-
-    .snow.slow {
-      inset: -180px -80px 0;
-      background-size: 470px 310px;
-      background-position: 90px 20px;
-      opacity: 0.24;
-      transform: scale(1.2);
-      animation-duration: 25s;
-    }
-
-    .content {
-      width: min(100%, 980px);
+    /* 3D Parallax Stage */
+    .stage-3d {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 1040px);
+      transform-style: preserve-3d;
+      transform:
+        rotateY(calc(var(--mx) * 7.5deg))
+        rotateX(calc(var(--my) * -6.5deg));
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
       text-align: center;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 18px;
-      color: #b7d5e6;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
+    /* Glassmorphic holographic aura ring behind content */
+    .holo-aura {
+      position: absolute;
+      inset: -4% 4% 2%;
+      border-radius: 40px;
+      background: radial-gradient(circle at var(--hx) var(--hy),
+        rgba(110, 243, 255, 0.12),
+        rgba(182, 136, 255, 0.06) 35%,
+        transparent 68%);
+      filter: blur(28px);
+      pointer-events: none;
+      transform: translateZ(-40px);
+      opacity: 0.9;
     }
 
-    .eyebrow::before,
-    .eyebrow::after {
-      width: 22px;
-      height: 1px;
-      background: rgb(212 232 245 / 48%);
-      content: "";
+    .content {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
     }
 
+    /* Typography */
     h1 {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(52px, 10vw, 112px);
+      font-family: var(--font-display);
+      font-size: clamp(50px, 10.5vw, 118px);
       font-weight: 500;
-      letter-spacing: -0.07em;
-      line-height: 0.96;
-      text-shadow: 0 5px 36px rgb(3 10 20 / 40%);
+      letter-spacing: -0.06em;
+      line-height: 0.94;
+      transform: translateZ(48px);
     }
 
+    /* Holographic iridescent foil gradient text */
     .brand-word {
-      color: #f5d992;
+      position: relative;
+      display: inline-block;
       font-style: italic;
+      background: linear-gradient(
+        112deg,
+        #fff6cf 0%,
+        #f4d078 18%,
+        #9ef7ff 36%,
+        #d8b4ff 52%,
+        #ffacec 66%,
+        #f9dc87 82%,
+        #fff8d6 100%
+      );
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: holo-foil 6.5s ease-in-out infinite;
+      filter:
+        drop-shadow(0 0 18px rgba(244, 208, 120, 0.35))
+        drop-shadow(0 8px 34px rgba(110, 243, 255, 0.22));
     }
 
     .christmas {
       display: block;
-      margin-top: 9px;
-      color: #fffaf0;
-      font-size: 0.72em;
-      letter-spacing: -0.045em;
+      margin-top: 6px;
+      color: #fffdf7;
+      font-size: 0.68em;
+      letter-spacing: -0.04em;
+      text-shadow:
+        0 2px 12px rgba(255, 255, 255, 0.28),
+        0 8px 38px rgba(80, 170, 255, 0.32);
     }
 
-    .message {
-      margin: 19px 0 0;
-      color: #d3dfeb;
-      font-size: clamp(14px, 2.2vw, 17px);
-      letter-spacing: 0.035em;
-    }
-
+    /* Sky SVG Container */
     .sky {
       position: relative;
-      width: min(100%, 920px);
-      margin: 12px auto 0;
-      filter: drop-shadow(0 25px 48px rgb(0 0 0 / 24%));
-    }
-
-    .sky::before {
-      position: absolute;
-      top: 40%;
-      left: 50%;
-      width: 70%;
-      height: 35%;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: rgb(101 153 197 / 13%);
-      content: "";
-      filter: blur(48px);
-      pointer-events: none;
+      width: min(100%, 960px);
+      margin: 8px auto 0;
+      transform: translateZ(38px);
+      filter:
+        drop-shadow(0 28px 54px rgba(0, 0, 0, 0.42))
+        drop-shadow(0 0 28px rgba(110, 243, 255, 0.14));
+      will-change: transform;
     }
 
     .sky svg {
-      position: relative;
       display: block;
       width: 100%;
       height: auto;
       overflow: visible;
     }
 
-    .flight {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: glide 4.8s ease-in-out infinite;
+    /* Subtle iridescent sheen sweeping across SVG */
+    .holo-sweep {
+      position: absolute;
+      inset: 8% 4%;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--hx) var(--hy),
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(110, 243, 255, 0.12) 18%,
+        rgba(195, 130, 255, 0.08) 34%,
+        transparent 62%
+      );
+      mix-blend-mode: screen;
+      opacity: 0.85;
     }
 
-    .star {
+    /* SVG Keyframe Animations */
+    .flight-group {
       transform-box: fill-box;
       transform-origin: center;
-      animation: twinkle 2.4s ease-in-out infinite alternate;
+      animation: sleigh-glide 4.4s ease-in-out infinite;
     }
 
-    .star:nth-of-type(2n) {
-      animation-delay: -1.2s;
+    .reindeer-head {
+      transform-box: fill-box;
+      transform-origin: 20% 80%;
+      animation: head-bob 2.2s ease-in-out infinite;
+    }
+
+    .leg-front-a {
+      transform-box: fill-box;
+      transform-origin: 15% 15%;
+      animation: gallop-front-a 0.9s ease-in-out infinite;
+    }
+
+    .leg-front-b {
+      transform-box: fill-box;
+      transform-origin: 15% 15%;
+      animation: gallop-front-b 0.9s ease-in-out infinite;
+    }
+
+    .leg-back-a {
+      transform-box: fill-box;
+      transform-origin: 85% 15%;
+      animation: gallop-back-a 0.9s ease-in-out infinite;
+    }
+
+    .leg-back-b {
+      transform-box: fill-box;
+      transform-origin: 85% 15%;
+      animation: gallop-back-b 0.9s ease-in-out infinite;
     }
 
     .reindeer-nose {
-      animation: nose-glow 1.8s ease-in-out infinite alternate;
+      animation: nose-pulse 1.5s ease-in-out infinite alternate;
     }
 
-    .signature {
-      margin: -2px 0 0;
-      color: #a9bfd1;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+    .nose-beam {
+      transform-box: fill-box;
+      transform-origin: 0% 50%;
+      animation: beam-pulse 1.5s ease-in-out infinite alternate;
     }
 
-    @keyframes snowfall {
-      from { background-position: 0 0; }
-      to { background-position: 0 440px; }
+    .twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: star-twinkle 2.6s ease-in-out infinite alternate;
     }
 
-    @keyframes glide {
-      0%, 100% { transform: translateY(3px) rotate(-0.4deg); }
-      50% { transform: translateY(-9px) rotate(0.5deg); }
+    .twinkle.d2 { animation-delay: -0.9s; animation-duration: 3.1s; }
+    .twinkle.d3 { animation-delay: -1.7s; animation-duration: 2.2s; }
+    .twinkle.d4 { animation-delay: -0.4s; animation-duration: 3.6s; }
+
+    .bell-shimmer {
+      animation: bell-glow 1.8s ease-in-out infinite alternate;
     }
 
-    @keyframes twinkle {
-      from { opacity: 0.35; transform: scale(0.72); }
-      to { opacity: 1; transform: scale(1.12); }
+    .magic-ribbon {
+      stroke-dasharray: 18 22;
+      animation: ribbon-flow 3.8s linear infinite;
     }
 
-    @keyframes nose-glow {
-      from { filter: drop-shadow(0 0 4px #ff5e65); }
-      to { filter: drop-shadow(0 0 13px #ff3649); }
+    .motion-paused *,
+    .motion-paused *::before,
+    .motion-paused *::after {
+      animation-play-state: paused !important;
     }
 
-    @media (max-width: 600px) {
-      .scene {
-        padding: 50px 18px 28px;
-      }
+    @keyframes holo-foil {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-      .eyebrow {
-        margin-bottom: 16px;
-        font-size: 9px;
-        letter-spacing: 0.18em;
-      }
+    @keyframes aurora-wave-1 {
+      0% { transform: translateX(-4%) translateY(0) rotate(-6deg) scaleY(1); opacity: 0.72; }
+      100% { transform: translateX(4%) translateY(18px) rotate(-3deg) scaleY(1.18); opacity: 0.95; }
+    }
 
-      .eyebrow::before,
-      .eyebrow::after {
-        width: 15px;
-      }
+    @keyframes aurora-wave-2 {
+      0% { transform: translateX(5%) translateY(-10px) rotate(4deg) scaleY(1.08); opacity: 0.58; }
+      100% { transform: translateX(-5%) translateY(14px) rotate(1deg) scaleY(0.92); opacity: 0.85; }
+    }
 
-      h1 {
-        font-size: clamp(54px, 15vw, 76px);
-      }
+    @keyframes aurora-wave-3 {
+      0% { transform: translateX(-2%) translateY(8px) rotate(-2deg) scaleX(1.02); opacity: 0.52; }
+      100% { transform: translateX(3%) translateY(-16px) rotate(3deg) scaleX(1.08); opacity: 0.78; }
+    }
 
-      .message {
-        max-width: 290px;
-        margin: 17px auto 0;
-        line-height: 1.6;
-      }
+    @keyframes sleigh-glide {
+      0%, 100% { transform: translateY(6px) rotate(-1.2deg); }
+      50% { transform: translateY(-14px) rotate(1.1deg); }
+    }
 
+    @keyframes head-bob {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+
+    @keyframes gallop-front-a {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes gallop-front-b {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(-14deg); }
+    }
+
+    @keyframes gallop-back-a {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    @keyframes gallop-back-b {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(14deg); }
+    }
+
+    @keyframes nose-pulse {
+      from { filter: drop-shadow(0 0 6px #ff4358); opacity: 0.92; }
+      to { filter: drop-shadow(0 0 22px #ff2640) drop-shadow(0 0 42px #ff6e84); opacity: 1; }
+    }
+
+    @keyframes beam-pulse {
+      from { opacity: 0.28; transform: scaleX(0.92) scaleY(0.9); }
+      to { opacity: 0.58; transform: scaleX(1.12) scaleY(1.08); }
+    }
+
+    @keyframes star-twinkle {
+      from { opacity: 0.3; transform: scale(0.65) rotate(0deg); }
+      to { opacity: 1; transform: scale(1.18) rotate(12deg); }
+    }
+
+    @keyframes bell-glow {
+      from { fill: #f5d988; filter: drop-shadow(0 0 2px #f5d988); }
+      to { fill: #fff6d2; filter: drop-shadow(0 0 9px #7ff6ff); }
+    }
+
+    @keyframes ribbon-flow {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (max-width: 640px) {
       .sky {
-        width: 112%;
-        margin: 18px 0 0 -6%;
-      }
-
-      .signature {
-        margin-top: -1px;
-        font-size: 9px;
+        width: 108%;
+        margin-left: -4%;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <main class="scene">
-    <div class="aurora" aria-hidden="true"></div>
-    <div class="snow" aria-hidden="true"></div>
-    <div class="snow slow" aria-hidden="true"></div>
+  <main class="scene" id="scene" aria-label="Interactive holographic Christmas card. Tap or click anywhere for sparkles.">
+    <!-- Multi-layered Aurora Borealis -->
+    <div class="aurora-layer" aria-hidden="true">
+      <div class="aurora-ribbon r1"></div>
+      <div class="aurora-ribbon r2"></div>
+      <div class="aurora-ribbon r3"></div>
+    </div>
 
-    <section class="content" aria-labelledby="greeting">
-      <p class="eyebrow">A little holiday magic</p>
-      <h1 id="greeting"><span class="brand-word">merrYEE</span><span class="christmas">Christmas!</span></h1>
-      <p class="message">Wishing you a season full of wonder, warmth, and joy.</p>
+    <!-- Living Canvas: Multi-depth snow, stardust trail & sparkle bursts -->
+    <canvas id="magic-canvas" aria-hidden="true"></canvas>
 
-      <div class="sky">
-        <svg viewBox="0 0 1200 650" role="img" aria-labelledby="sleigh-title sleigh-description" xmlns="http://www.w3.org/2000/svg">
-          <title id="sleigh-title">Santa flying through a snowy night</title>
-          <desc id="sleigh-description">Santa rides in a red sleigh behind a leaping reindeer with glowing nose and golden antlers.</desc>
-          <defs>
-            <linearGradient id="sleigh-red" x1="0" y1="0" x2="0" y2="1">
-              <stop stop-color="#f15c61"/>
-              <stop offset="1" stop-color="#a91f39"/>
-            </linearGradient>
-            <linearGradient id="coat-red" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#f04d58"/>
-              <stop offset="1" stop-color="#a9223c"/>
-            </linearGradient>
-            <linearGradient id="antler-gold" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#fff1b7"/>
-              <stop offset=".55" stop-color="#e4b760"/>
-              <stop offset="1" stop-color="#a76b3d"/>
-            </linearGradient>
-            <linearGradient id="reindeer-coat" x1="0" y1="0" x2="0" y2="1">
-              <stop stop-color="#b97545"/>
-              <stop offset="1" stop-color="#70412f"/>
-            </linearGradient>
-            <filter id="soft-halo" x="-.7" y="-.7" width="2.4" height="2.4">
-              <feGaussianBlur stdDeviation="20"/>
-            </filter>
-            <path id="small-star" d="m0-14 3.2 10.8L14 0 3.2 3.2 0 14-3.2 3.2-14 0l10.8-3.2Z"/>
-          </defs>
+    <!-- Interactive Vignette + Pointer Light -->
+    <div class="vignette" aria-hidden="true"></div>
 
-          <g class="star" fill="#fff3c9">
-            <use href="#small-star" transform="translate(178 183) scale(.8)"/>
-            <use href="#small-star" transform="translate(1040 163) scale(.55)"/>
-            <use href="#small-star" transform="translate(946 430) scale(.7)"/>
-            <use href="#small-star" transform="translate(288 420) scale(.48)"/>
-            <use href="#small-star" transform="translate(680 109) scale(.62)"/>
-            <use href="#small-star" transform="translate(548 486) scale(.42)"/>
-            <circle cx="390" cy="145" r="3"/>
-            <circle cx="862" cy="254" r="3.5"/>
-            <circle cx="110" cy="339" r="2.5"/>
-          </g>
-          <path d="M92 360c198-161 386-162 546-66 144 87 244 79 447-55" fill="none" stroke="#b8d5e8" stroke-opacity=".14" stroke-width="2" stroke-dasharray="4 14"/>
-          <path d="M131 363c197-160 373-148 516-63 153 91 261 78 432-43" fill="none" stroke="#e6f4ff" stroke-opacity=".08" stroke-width="22" filter="url(#soft-halo)"/>
+    <!-- 3D Parallax Stage -->
+    <div class="stage-3d" id="stage3d">
+      <div class="holo-aura" aria-hidden="true"></div>
 
-          <g class="flight">
-            <g stroke="#d7bb79" stroke-width="7" stroke-linecap="round" fill="none">
-              <path d="M454 356c105-76 177-83 261-67"/>
-              <path d="M452 376c115-46 180-52 257-40"/>
+      <section class="content" aria-labelledby="greeting">
+        <h1 id="greeting">
+          <span class="brand-word">merrYEE</span>
+          <span class="christmas">Christmas!</span>
+        </h1>
+
+        <div class="sky" id="sky-container">
+          <div class="holo-sweep" aria-hidden="true"></div>
+          <svg id="sleigh-svg" viewBox="0 0 1200 620" role="img" aria-labelledby="sleigh-title sleigh-description" xmlns="http://www.w3.org/2000/svg">
+            <title id="sleigh-title">Santa flying through a holographic snowy night</title>
+            <desc id="sleigh-description">Santa rides in a glossy crimson-and-gold sleigh pulled by a leaping reindeer with glowing red nose and iridescent golden antlers beneath the aurora borealis.</desc>
+
+            <defs>
+              <!-- Metallic Crimson Sleigh Shader -->
+              <linearGradient id="sleigh-red" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#ff7888"/>
+                <stop offset="32%" stop-color="#e32d48"/>
+                <stop offset="72%" stop-color="#9e1231"/>
+                <stop offset="100%" stop-color="#5c081d"/>
+              </linearGradient>
+
+              <!-- Santa Coat Fresnel Shader -->
+              <linearGradient id="coat-red" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff6e7c"/>
+                <stop offset="45%" stop-color="#d92642"/>
+                <stop offset="100%" stop-color="#87132c"/>
+              </linearGradient>
+
+              <!-- Iridescent Holographic Gold -->
+              <linearGradient id="holo-gold" x1="0" y1="0" x2="1" y2="0.8">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="30%" stop-color="#f7d377"/>
+                <stop offset="55%" stop-color="#98f7ff"/>
+                <stop offset="78%" stop-color="#f7d377"/>
+                <stop offset="100%" stop-color="#c48a3a"/>
+              </linearGradient>
+
+              <!-- Reindeer Glossy Coat -->
+              <linearGradient id="reindeer-coat" x1="0.2" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#d99660"/>
+                <stop offset="45%" stop-color="#a86439"/>
+                <stop offset="100%" stop-color="#5d3221"/>
+              </linearGradient>
+
+              <!-- Rudolph Nose Volumetric Beam -->
+              <radialGradient id="nose-beam-grad" cx="0%" cy="50%" r="100%">
+                <stop offset="0%" stop-color="rgba(255, 78, 98, 0.85)"/>
+                <stop offset="35%" stop-color="rgba(255, 92, 128, 0.35)"/>
+                <stop offset="70%" stop-color="rgba(110, 243, 255, 0.08)"/>
+                <stop offset="100%" stop-color="rgba(255, 78, 98, 0)"/>
+              </radialGradient>
+
+              <!-- Magic Flight Path Gradient -->
+              <linearGradient id="magic-path-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#6ef3ff" stop-opacity="0"/>
+                <stop offset="28%" stop-color="#b688ff" stop-opacity="0.48"/>
+                <stop offset="58%" stop-color="#fff2b5" stop-opacity="0.72"/>
+                <stop offset="85%" stop-color="#6ef3ff" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#ff8ae2" stop-opacity="0"/>
+              </linearGradient>
+
+              <!-- Specular Gift Box Shaders -->
+              <linearGradient id="gift-blue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7ef2ff"/>
+                <stop offset="100%" stop-color="#295d8f"/>
+              </linearGradient>
+              <linearGradient id="gift-magenta" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff9be4"/>
+                <stop offset="100%" stop-color="#8c275e"/>
+              </linearGradient>
+
+              <!-- Filters -->
+              <filter id="glow-soft" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="12" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="beam-blur" x="-30%" y="-50%" width="160%" height="200%">
+                <feGaussianBlur stdDeviation="18"/>
+              </filter>
+
+              <path id="flare-star" d="M0-18 L3.2-3.2 L18 0 L3.2 3.2 L0 18 L-3.2 3.2 L-18 0 L-3.2-3.2 Z"/>
+            </defs>
+
+            <!-- Background Twinkling Flare Stars -->
+            <g fill="#fff8e0">
+              <use href="#flare-star" class="twinkle" transform="translate(160 155) scale(0.9)"/>
+              <use href="#flare-star" class="twinkle d2" transform="translate(1045 140) scale(0.75)" fill="#b8f7ff"/>
+              <use href="#flare-star" class="twinkle d3" transform="translate(970 435) scale(0.85)" fill="#f3caff"/>
+              <use href="#flare-star" class="twinkle d4" transform="translate(245 450) scale(0.65)" fill="#fff2b5"/>
+              <use href="#flare-star" class="twinkle d2" transform="translate(690 88) scale(0.7)" fill="#a8f5ff"/>
+              <use href="#flare-star" class="twinkle" transform="translate(525 505) scale(0.55)" fill="#ffd8f5"/>
+              <use href="#flare-star" class="twinkle d3" transform="translate(415 110) scale(0.45)"/>
+              <circle class="twinkle" cx="845" cy="210" r="3" fill="#fff"/>
+              <circle class="twinkle d2" cx="115" cy="340" r="2.8" fill="#8df5ff"/>
+              <circle class="twinkle d4" cx="1090" cy="315" r="2.5" fill="#fff"/>
             </g>
-            <g fill="#f3d996">
-              <circle cx="491" cy="337" r="6"/>
-              <circle cx="552" cy="316" r="5"/>
-              <circle cx="617" cy="302" r="5"/>
+
+            <!-- Shimmering Holographic Flight Ribbon -->
+            <path d="M55 415 C 240 465, 420 405, 610 345 C 790 290, 960 220, 1140 165"
+                  fill="none" stroke="url(#magic-path-grad)" stroke-width="18" filter="url(#beam-blur)" opacity="0.55"/>
+            <path class="magic-ribbon" d="M55 415 C 240 465, 420 405, 610 345 C 790 290, 960 220, 1140 165"
+                  fill="none" stroke="url(#magic-path-grad)" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Flying Sleigh + Reindeer Assembly (Flying Left-to-Right cleanly) -->
+            <g class="flight-group" id="hero-flight">
+              <!-- Emitter anchor markers (invisible, read by JS for live canvas stardust) -->
+              <circle id="anchor-runner-back" cx="255" cy="408" r="1" fill="none"/>
+              <circle id="anchor-runner-front" cx="505" cy="382" r="1" fill="none"/>
+              <circle id="anchor-nose" cx="888" cy="240" r="1" fill="none"/>
+
+              <!-- === SANTA'S SLEIGH (LEFT SIDE) === -->
+              <g transform="translate(20, 10)">
+                <!-- Gift Sac & Festive Presents inside Sleigh -->
+                <path d="M250 315 C255 268, 305 245, 348 262 C368 232, 412 240, 422 272 C448 275, 464 302, 452 325 Z"
+                      fill="#355e4a" stroke="url(#holo-gold)" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Present 1 (Cyan holographic) -->
+                <g transform="translate(285, 250) rotate(-10)">
+                  <rect width="46" height="46" rx="5" fill="url(#gift-blue)" stroke="#dff9ff" stroke-width="2.5"/>
+                  <path d="M23 0 v46 M0 23 h46" stroke="url(#holo-gold)" stroke-width="5"/>
+                  <path d="M18 0 c-8-10 4-14 5-2 c1-12 13-8 5 2" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <!-- Present 2 (Magenta holographic) -->
+                <g transform="translate(328, 260) rotate(8)">
+                  <rect width="38" height="38" rx="4" fill="url(#gift-magenta)" stroke="#ffe0f7" stroke-width="2"/>
+                  <path d="M19 0 v38 M0 19 h38" stroke="#fff2b5" stroke-width="4"/>
+                </g>
+
+                <!-- Santa Claus -->
+                <g>
+                  <!-- Santa Body / Coat -->
+                  <path d="M352 318 C355 262, 392 232, 434 236 C462 239, 482 260, 492 288 L466 324 Z"
+                        fill="url(#coat-red)" stroke="#700b21" stroke-width="3.5" stroke-linejoin="round"/>
+                  <!-- White Fur Trim on Coat -->
+                  <path d="M356 312 Q418 302 478 320" fill="none" stroke="#fff8ee" stroke-width="12" stroke-linecap="round"/>
+                  <!-- Belt & Gold Buckle -->
+                  <path d="M362 290 Q418 282 478 294" fill="none" stroke="#24151c" stroke-width="9" stroke-linecap="round"/>
+                  <rect x="415" y="281" width="18" height="16" rx="3" fill="none" stroke="url(#holo-gold)" stroke-width="3.5"/>
+                  <!-- Arm reaching forward for reins -->
+                  <path d="M446 266 Q476 264 504 282" fill="none" stroke="url(#coat-red)" stroke-width="18" stroke-linecap="round"/>
+                  <path d="M498 278 Q505 282 508 286" fill="none" stroke="#fff8ee" stroke-width="10" stroke-linecap="round"/>
+                  <circle cx="512" cy="285" r="8" fill="#2d1d22"/>
+                  <!-- Santa Head -->
+                  <circle cx="422" cy="208" r="24" fill="#f7cfb0"/>
+                  <!-- Beard -->
+                  <path d="M402 212 C402 246, 444 258, 456 226 C446 226, 436 222, 428 214 Z" fill="#fffaf2"/>
+                  <!-- Cheerful Eye & Rosy Cheek -->
+                  <circle cx="433" cy="204" r="3" fill="#2c1c20"/>
+                  <circle cx="440" cy="212" r="4.5" fill="#ff8f99" opacity="0.55"/>
+                  <!-- Santa Hat -->
+                  <path d="M396 202 C398 168, 428 158, 448 184 L400 202 Z" fill="url(#coat-red)" stroke="#700b21" stroke-width="2.5"/>
+                  <path d="M394 202 Q420 190 448 198" fill="none" stroke="#fff8ee" stroke-width="10" stroke-linecap="round"/>
+                  <circle cx="386" cy="176" r="9" fill="#fffaf2" filter="url(#glow-soft)"/>
+                </g>
+
+                <!-- Sleigh Hull (Metallic Crimson + Holographic Gold Trim) -->
+                <path d="M236 322 C240 356, 272 378, 326 378 L466 378 C504 378, 528 352, 534 316 C510 318, 492 332, 476 346 L316 346 C284 346, 260 330, 236 322 Z"
+                      fill="url(#sleigh-red)" stroke="url(#holo-gold)" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Sleigh Inner Rim Highlight -->
+                <path d="M248 326 C268 338, 294 346, 326 346 L474 346"
+                      fill="none" stroke="#ffd8e0" stroke-width="2.5" opacity="0.7" stroke-linecap="round"/>
+                <!-- Ornamental Scroll on Side -->
+                <path d="M275 362 Q335 352 395 364 T495 344" fill="none" stroke="url(#holo-gold)" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
+
+                <!-- Sleigh Runners & Struts -->
+                <g stroke="url(#holo-gold)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Struts -->
+                  <path d="M292 376 L282 400 M442 376 L450 398" stroke-width="6"/>
+                  <!-- Main Runner Curve -->
+                  <path d="M225 398 L478 398 C520 398, 542 374, 540 344 C539 332, 528 326, 520 334" stroke-width="7.5" filter="url(#glow-soft)"/>
+                </g>
+              </g>
+
+              <!-- === SHIMMERING REINS & JINGLE BELLS === -->
+              <g>
+                <path d="M532 295 C 605 304, 675 292, 745 256" fill="none" stroke="url(#holo-gold)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M530 302 C 600 322, 668 308, 738 272" fill="none" stroke="rgba(140, 245, 255, 0.72)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+                <circle class="bell-shimmer" cx="595" cy="303" r="5"/>
+                <circle class="bell-shimmer" cx="645" cy="296" r="4.5"/>
+                <circle class="bell-shimmer" cx="695" cy="280" r="5"/>
+              </g>
+
+              <!-- === LEAPING REINDEER (RIGHT SIDE, RUDOLPH) === -->
+              <g transform="translate(650, 145)">
+                <!-- Back Legs (Animated Gallop) -->
+                <g class="leg-back-a">
+                  <path d="M46 156 L18 198 L-6 218" fill="none" stroke="#693b27" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M-6 218 L-16 226" stroke="#221719" stroke-width="10" stroke-linecap="round"/>
+                </g>
+                <g class="leg-back-b">
+                  <path d="M62 162 L44 210 L26 232" fill="none" stroke="#804930" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26 232 L18 240" stroke="#221719" stroke-width="9" stroke-linecap="round"/>
+                </g>
+
+                <!-- Front Legs (Animated Gallop) -->
+                <g class="leg-front-a">
+                  <path d="M138 150 L176 178 L206 188" fill="none" stroke="#804930" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M206 188 L218 194" stroke="#221719" stroke-width="10" stroke-linecap="round"/>
+                </g>
+                <g class="leg-front-b">
+                  <path d="M126 158 L154 198 L178 214" fill="none" stroke="#693b27" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M178 214 L188 220" stroke="#221719" stroke-width="9" stroke-linecap="round"/>
+                </g>
+
+                <!-- Reindeer Tail -->
+                <path d="M36 144 C14 140, 4 126, 10 112 C22 122, 32 130, 46 132 Z" fill="#f3dfc6" stroke="#78452e" stroke-width="2.5"/>
+
+                <!-- Reindeer Body -->
+                <ellipse cx="96" cy="142" rx="68" ry="36" transform="rotate(-12 96 142)"
+                         fill="url(#reindeer-coat)" stroke="#623522" stroke-width="3.5"/>
+                <!-- Rim Highlight on Back -->
+                <path d="M48 124 Q96 98 144 114" fill="none" stroke="#f7cf9e" stroke-width="3" opacity="0.65" stroke-linecap="round"/>
+
+                <!-- Festive Harness Collar with Gold Bells -->
+                <path d="M114 108 Q134 138 124 166" fill="none" stroke="#d92642" stroke-width="9" stroke-linecap="round"/>
+                <circle class="bell-shimmer" cx="127" cy="138" r="5"/>
+                <circle class="bell-shimmer" cx="125" cy="156" r="4"/>
+
+                <!-- Reindeer Neck & Head Group (Animated Bob) -->
+                <g class="reindeer-head">
+                  <!-- Neck -->
+                  <path d="M122 124 C140 88, 152 62, 174 52 C192 44, 206 58, 198 76 C188 98, 174 122, 148 142 Z"
+                        fill="url(#reindeer-coat)" stroke="#623522" stroke-width="3.5" stroke-linejoin="round"/>
+                  <!-- Golden Iridescent Antlers -->
+                  <g fill="none" stroke="url(#holo-gold)" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-soft)">
+                    <path d="M174 50 C168 20, 154 -6, 134 -24 M156 12 L134 4 M164 24 L178 4 M145 -8 L156 -28" stroke-width="6.5"/>
+                    <path d="M188 48 C196 18, 214 -4, 236 -18 M204 16 L228 12 M212 2 L208 -20" stroke-width="5.5"/>
+                  </g>
+                  <!-- Ears -->
+                  <path d="M168 58 C154 44, 142 38, 132 46 C138 58, 150 66, 166 66 Z" fill="#b87849" stroke="#623522" stroke-width="2.5"/>
+                  <path d="M186 52 C192 34, 204 28, 214 34 C208 48, 198 56, 186 58 Z" fill="#b87849" stroke="#623522" stroke-width="2.5"/>
+                  <!-- Head & Snout -->
+                  <path d="M166 56 C188 44, 224 58, 236 82 C240 92, 232 104, 216 102 C194 98, 176 92, 164 82 Z"
+                        fill="#c48250" stroke="#623522" stroke-width="3.2" stroke-linejoin="round"/>
+                  <!-- Eye with Specular Spark -->
+                  <circle cx="196" cy="70" r="4.5" fill="#1e1518"/>
+                  <circle cx="197.5" cy="68.5" r="1.6" fill="#fff"/>
+
+                  <!-- Rudolph's Volumetric Red Nose Beam -->
+                  <path class="nose-beam" d="M238 88 L420 20 L420 156 Z" fill="url(#nose-beam-grad)" filter="url(#beam-blur)"/>
+                  <!-- Glowing Red Nose -->
+                  <circle class="reindeer-nose" cx="238" cy="88" r="9.5" fill="#ff3b52"/>
+                  <circle cx="236" cy="85" r="3" fill="#ffd9df" opacity="0.9"/>
+                </g>
+              </g>
             </g>
-
-            <g aria-hidden="true">
-              <path d="M266 368c37 15 73 9 104-17l30-24" fill="none" stroke="#7b492f" stroke-width="17" stroke-linecap="round"/>
-              <path d="M350 366c-15 37-27 60-47 84m74-99c-2 37 2 62 17 89" fill="none" stroke="#71432f" stroke-width="15" stroke-linecap="round"/>
-              <path d="M303 448h-23m119 2h-22" fill="none" stroke="#2b2023" stroke-width="12" stroke-linecap="round"/>
-              <path d="M374 344c6 10 18 18 31 16" fill="none" stroke="#f4e3bf" stroke-width="9" stroke-linecap="round"/>
-              <path d="M268 357c-28-24-36-61-24-83 7 28 20 38 43 41" fill="#7f5038" stroke="#55382e" stroke-width="5"/>
-              <path d="M257 288c-10-19-13-40-7-58 17 10 28 26 33 46" fill="#b77c50" stroke="#704832" stroke-width="4"/>
-
-              <ellipse cx="327" cy="325" rx="91" ry="59" transform="rotate(-8 327 325)" fill="url(#reindeer-coat)" stroke="#704832" stroke-width="5"/>
-              <path d="M361 328c37-54 42-119 79-155 27-27 65-19 73 8 8 29-20 56-55 59-27 2-38 22-46 51-9 31-20 52-51 64Z" fill="url(#reindeer-coat)" stroke="#704832" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M456 184c24-35 69-49 97-25 16 14 12 38-1 54-14 18-43 25-67 13-21-10-37-22-29-42Z" fill="#b87b4b" stroke="#704832" stroke-width="5"/>
-              <path d="M474 172c-14-26-8-50 10-61 25 8 38 27 33 51" fill="#c58b58" stroke="#704832" stroke-width="4"/>
-              <path d="M518 169c12-24 35-31 50-17-1 23-19 42-43 44" fill="#c58b58" stroke="#704832" stroke-width="4"/>
-              <path d="M445 184c-17-15-34-18-48-9 4 22 22 36 45 34" fill="#8a5338" stroke="#704832" stroke-width="4"/>
-              <circle cx="491" cy="188" r="6" fill="#241a1d"/>
-              <circle class="reindeer-nose" cx="557" cy="209" r="12" fill="#ff4353"/>
-              <path d="M476 119c-4-26-1-45 12-60m-12 22-25-10m28-1 21-18m-24 40 20-5m-8 9 25 2" fill="none" stroke="url(#antler-gold)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M519 132c5-23 17-37 34-48m-24 31 24-4m-12-11 0-23" fill="none" stroke="url(#antler-gold)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <path d="M299 359c-20 28-37 49-64 61m117-47c-6 28-4 49 9 71m-68-99c-7 32-16 51-37 74" fill="none" stroke="#70432f" stroke-width="14" stroke-linecap="round"/>
-              <path d="M232 421h-21m149 28h-21m-132 2h-22" fill="none" stroke="#241c20" stroke-width="11" stroke-linecap="round"/>
-              <path d="M252 315c34-20 69-20 102-1" fill="none" stroke="#d8a76a" stroke-width="4" opacity=".65"/>
-            </g>
-
-            <g>
-              <path d="M105 341c8-20 27-34 51-37 10-37 40-57 74-48 18-33 63-28 77 5 35 2 54 28 48 59-4 18-18 29-38 31H157c-23 0-42-3-52-10Z" fill="#47634c" stroke="#cfbb83" stroke-width="6" stroke-linejoin="round"/>
-              <path d="M128 345c16 9 32 12 52 12h150" fill="none" stroke="#91a876" stroke-width="5" stroke-linecap="round"/>
-              <path d="M86 350c48 35 124 39 186 17" fill="none" stroke="#f0d892" stroke-width="9" stroke-linecap="round"/>
-              <path d="M103 365c42 38 121 50 177 30 18-7 34-18 45-31" fill="none" stroke="#b9874c" stroke-width="7" stroke-linecap="round"/>
-              <path d="M108 336c-22-11-40-28-47-51-4-13-3-29 5-40 7 30 24 48 54 51" fill="none" stroke="#edcf87" stroke-width="9" stroke-linecap="round"/>
-              <path d="M97 349c-10 18-16 32-16 48" fill="none" stroke="#f0d892" stroke-width="7" stroke-linecap="round"/>
-              <path d="M77 400c59 20 133 20 198-1 17-5 30-13 42-25" fill="none" stroke="#f5e5bb" stroke-width="8" stroke-linecap="round"/>
-              <path d="M99 361c-2 20 3 35 15 48m156-27c-7 17-12 28-11 45" fill="none" stroke="#5a3d32" stroke-width="8" stroke-linecap="round"/>
-              <path d="M105 359h205" stroke="#f4d791" stroke-width="5" stroke-dasharray="2 17" stroke-linecap="round"/>
-            </g>
-
-            <g>
-              <path d="M196 296c4-48 43-82 89-79 32 2 55 18 72 45-21 17-37 38-44 66-34 4-76-5-117-32Z" fill="url(#coat-red)" stroke="#8e2338" stroke-width="5"/>
-              <path d="M218 298c21-3 40-4 59-2 13 1 27 4 42 9" fill="none" stroke="#fff1df" stroke-width="15" stroke-linecap="round"/>
-              <path d="M260 230c-12-32-3-62 24-77 27-15 61-4 73 22 11 25-1 56-27 69-24 12-54 7-70-14Z" fill="#f1c7a6"/>
-              <path d="M254 219c-19-27-10-64 13-82l66 5c22 17 28 47 15 71-15-16-26-31-32-49-12 22-32 40-62 55Z" fill="#d73245" stroke="#9e2337" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M262 214c10 34 39 53 67 41 22-9 31-30 30-49-13 12-28 15-46 9-16-5-33-6-51-1Z" fill="#fff6e8"/>
-              <circle cx="278" cy="187" r="4" fill="#3c2528"/>
-              <path d="M267 280c18 13 38 16 56 13" fill="none" stroke="#fff7e9" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="332" cy="132" r="16" fill="#fff8e9"/>
-            </g>
-
-            <g transform="translate(379 272)">
-              <path d="m0 14 41-15 40 15v55H0Z" fill="#4981a0" stroke="#d9e8e7" stroke-width="4"/>
-              <path d="m41-1 0 70M0 14l41 16 40-15" fill="none" stroke="#e6d39c" stroke-width="4"/>
-              <path d="m80 18 35-11 30 12v50H80Z" fill="#c94d4c" stroke="#e6c6a0" stroke-width="4"/>
-              <path d="M115 7v62M80 18l35 16 30-15" fill="none" stroke="#f4dfa9" stroke-width="4"/>
-              <path d="M-5 7h12m28-27h12m-4 0v15m-38 2 27 0m-6-5v12" fill="none" stroke="#fff1c8" stroke-width="4" stroke-linecap="round"/>
-            </g>
-          </g>
-
-          <g fill="#eaf5ff" opacity=".82">
-            <circle cx="181" cy="503" r="3"/>
-            <circle cx="1030" cy="331" r="3"/>
-            <circle cx="707" cy="542" r="2.5"/>
-            <circle cx="379" cy="111" r="2"/>
-            <circle cx="1018" cy="510" r="2"/>
-            <circle cx="166" cy="252" r="2"/>
-            <circle cx="585" cy="210" r="2.5"/>
-            <circle cx="867" cy="135" r="2"/>
-          </g>
-        </svg>
-      </div>
-
-      <p class="signature">Sending cheer from Yee, with love</p>
-    </section>
+          </svg>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const scene = document.getElementById('scene');
+      const canvas = document.getElementById('magic-canvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+
+      const anchorRunnerBack = document.getElementById('anchor-runner-back');
+      const anchorRunnerFront = document.getElementById('anchor-runner-front');
+      const anchorNose = document.getElementById('anchor-nose');
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let motionEnabled = !prefersReduced;
+
+      // Resize canvas with DPR for crisp rendering
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      // Pointer & Parallax tracking
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0, hx: 50, hy: 50 };
+
+      function updatePointer(clientX, clientY) {
+        pointer.tx = ((clientX / width) - 0.5) * 2;
+        pointer.ty = ((clientY / height) - 0.5) * 2;
+        pointer.hx = (clientX / width) * 100;
+        pointer.hy = (clientY / height) * 100;
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      // Mobile tilt fallback
+      window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma === null || e.beta === null) return;
+        pointer.tx = Math.max(-1, Math.min(1, e.gamma / 28));
+        pointer.ty = Math.max(-1, Math.min(1, (e.beta - 35) / 28));
+      }, { passive: true });
+
+      // Multi-layered realistic Snowflakes
+      const SNOW_COUNT = 135;
+      const snowflakes = [];
+
+      function createSnowflake(randomY = true) {
+        const layer = Math.random(); // 0..1 depth
+        const isBokeh = layer > 0.86;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -15 - Math.random() * 60,
+          r: isBokeh ? (4.5 + Math.random() * 6.5) : (0.8 + layer * 2.4),
+          vy: 0.35 + layer * 1.45,
+          vx: (Math.random() - 0.35) * 0.45 + layer * 0.25,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.008 + Math.random() * 0.015,
+          alpha: isBokeh ? (0.10 + Math.random() * 0.14) : (0.28 + layer * 0.62),
+          isBokeh,
+          layer
+        };
+      }
+
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        snowflakes.push(createSnowflake(true));
+      }
+
+      // Holographic Stardust & Sparkle Bursts
+      const HOLO_COLORS = ['#fff5cc', '#f6d27a', '#78f5ff', '#c9a3ff', '#ff96e6', '#72f7c5'];
+      const particles = [];
+
+      function spawnParticle(x, y, options = {}) {
+        const angle = options.angle ?? (Math.random() * Math.PI * 2);
+        const speed = options.speed ?? (0.5 + Math.random() * 2.6);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: options.decay ?? (0.012 + Math.random() * 0.018),
+          size: options.size ?? (1.2 + Math.random() * 3.0),
+          color: options.color ?? HOLO_COLORS[(Math.random() * HOLO_COLORS.length) | 0],
+          isStar: options.isStar ?? (Math.random() > 0.65)
+        });
+      }
+
+      function burstSparkles(x, y, count = 34) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          spawnParticle(x, y, {
+            angle,
+            speed: 1.2 + Math.random() * 4.8,
+            decay: 0.010 + Math.random() * 0.016,
+            size: 1.8 + Math.random() * 3.8,
+            isStar: i % 3 === 0
+          });
+        }
+      }
+
+      // Click / Tap anywhere to burst holiday sparkles
+      scene.addEventListener('pointerdown', (e) => {
+        burstSparkles(e.clientX, e.clientY, 38);
+      });
+
+      function getAnchorScreenPos(el) {
+        if (!el) return null;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0 && rect.left === 0) return null;
+        return { x: rect.left + rect.width * 0.5, y: rect.top + rect.height * 0.5 };
+      }
+
+      function drawStar(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 1.9);
+        ctx.lineTo(size * 0.42, -size * 0.42);
+        ctx.lineTo(size * 1.9, 0);
+        ctx.lineTo(size * 0.42, size * 0.42);
+        ctx.lineTo(0, size * 1.9);
+        ctx.lineTo(-size * 0.42, size * 0.42);
+        ctx.lineTo(-size * 1.9, 0);
+        ctx.lineTo(-size * 0.42, -size * 0.42);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Main 60fps animation loop
+      let frame = 0;
+      function animate() {
+        frame++;
+
+        // Smooth pointer parallax easing
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
+
+        if (motionEnabled) {
+          document.documentElement.style.setProperty('--mx', pointer.x.toFixed(4));
+          document.documentElement.style.setProperty('--my', pointer.y.toFixed(4));
+          document.documentElement.style.setProperty('--hx', `${pointer.hx.toFixed(1)}%`);
+          document.documentElement.style.setProperty('--hy', `${pointer.hy.toFixed(1)}%`);
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Emit continuous holographic stardust from sleigh runners & Rudolph's nose
+        if (motionEnabled && frame % 2 === 0) {
+          const pBack = getAnchorScreenPos(anchorRunnerBack);
+          const pFront = getAnchorScreenPos(anchorRunnerFront);
+          const pNose = getAnchorScreenPos(anchorNose);
+
+          if (pBack) {
+            spawnParticle(pBack.x, pBack.y, {
+              angle: Math.PI + (Math.random() - 0.5) * 0.55,
+              speed: 0.9 + Math.random() * 1.8,
+              decay: 0.022,
+              size: 1.4 + Math.random() * 2.2
+            });
+          }
+          if (pFront && frame % 4 === 0) {
+            spawnParticle(pFront.x, pFront.y, {
+              angle: Math.PI + (Math.random() - 0.5) * 0.4,
+              speed: 0.7 + Math.random() * 1.4,
+              decay: 0.024,
+              size: 1.2 + Math.random() * 1.8
+            });
+          }
+          if (pNose && frame % 4 === 0) {
+            spawnParticle(pNose.x, pNose.y, {
+              angle: (Math.random() - 0.5) * 1.6,
+              speed: 0.5 + Math.random() * 1.2,
+              decay: 0.028,
+              size: 1.6 + Math.random() * 2.2,
+              color: Math.random() > 0.45 ? '#ff6c85' : '#ffe399'
+            });
+          }
+        }
+
+        // Update & draw multi-layered snow
+        for (let i = 0; i < snowflakes.length; i++) {
+          const s = snowflakes[i];
+          if (motionEnabled) {
+            s.sway += s.swaySpeed;
+            s.x += s.vx + Math.sin(s.sway) * 0.42 + pointer.x * s.layer * 0.35;
+            s.y += s.vy;
+            if (s.y > height + 20) {
+              Object.assign(s, createSnowflake(false));
+            }
+            if (s.x > width + 20) s.x = -15;
+            if (s.x < -20) s.x = width + 15;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = s.alpha;
+          if (s.isBokeh) {
+            const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+            grad.addColorStop(0, 'rgba(235, 248, 255, 0.9)');
+            grad.addColorStop(0.55, 'rgba(180, 232, 255, 0.3)');
+            grad.addColorStop(1, 'rgba(180, 232, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#f2f9ff';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Update & draw stardust / sparkle burst particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.015; // subtle fairy dust gravity
+          p.vx *= 0.985;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (p.isStar) {
+            drawStar(p.x, p.y, p.size, p.color, p.life);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', () => {
+        animate();
+        // Gentle welcome sparkle burst on load
+        setTimeout(() => {
+          if (motionEnabled) burstSparkles(width * 0.5, height * 0.38, 28);
+        }, 450);
+      });
+    })();
+  </script>
 </body>
 </html>
